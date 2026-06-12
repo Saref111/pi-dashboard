@@ -1,0 +1,19 @@
+{
+  "name": "pi-dashboard",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Dashboard of self-hosted services running on Raspberry Pi",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts",
+    "dev": "tsx watch index.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
