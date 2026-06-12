@@ -15,11 +15,6 @@ const MIME_TYPES: Record<string, string> = {
   ".webp": "image/webp",
 };
 
-/**
- * Serves a static file from `rootDir` for the given request path.
- * Returns true if a file was found and served, false if the caller
- * should fall back to a 404.
- */
 export function serveStatic(req: IncomingMessage, res: ServerResponse, rootDir: string): boolean {
   const urlPath = (req.url ?? "/").split("?")[0];
   const relativePath = urlPath === "/" ? "/index.html" : urlPath;
@@ -27,7 +22,6 @@ export function serveStatic(req: IncomingMessage, res: ServerResponse, rootDir: 
   const root = resolve(rootDir);
   const filePath = resolve(join(root, normalize(relativePath)));
 
-  // Prevent path traversal outside the public directory.
   if (!filePath.startsWith(root)) {
     return false;
   }

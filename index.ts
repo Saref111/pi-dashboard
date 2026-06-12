@@ -7,8 +7,6 @@ import { serveStatic } from "./src/staticServer.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, "public");
 
-// Абсолютний шлях, бо pm2 не гарантує CWD = папка проєкту.
-// Якщо .env відсутній — просто йдемо далі зі значеннями за замовчуванням.
 try {
   process.loadEnvFile(join(__dirname, ".env"));
 } catch (err) {

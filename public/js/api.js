@@ -1,7 +1,3 @@
-/**
- * Fetches the list of services from the backend.
- * @returns {Promise<Array<{name: string, localUrl: string, externalUrl: string, port: number}>>}
- */
 export async function fetchServices() {
   const response = await fetch("/api/services");
 

@@ -1,0 +1,23 @@
+name: Deploy to Raspberry Pi
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, rpi]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Reload pm2
+        run: |
+          pm2 describe pi-dashboard > /dev/null 2>&1 \
+            && pm2 reload pi-dashboard \
+            || pm2 start --interpreter tsx index.ts --name pi-dashboard
+          pm2 save

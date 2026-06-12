@@ -48,11 +48,6 @@ function extractProxyPort(block: string): number | null {
   return Number(match[1]);
 }
 
-/**
- * Reads server_name -> port mappings from every config file in the nginx
- * sites-enabled directory. Files are re-read on every call (no caching),
- * since the configs are small and rarely change.
- */
 export function parseNginxServices(sitesDir: string, excludeServerName: string): NginxService[] {
   const services: NginxService[] = [];
 
