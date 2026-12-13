@@ -10,6 +10,10 @@ function createServiceCard(service) {
   title.className = "card-title";
   title.textContent = service.name;
 
+  const host = document.createElement("span");
+  host.className = service.isLocal ? "card-host" : "card-host card-host-remote";
+  host.textContent = `🖥️ ${service.host}`;
+
   const links = document.createElement("div");
   links.className = "card-links";
 
@@ -28,7 +32,7 @@ function createServiceCard(service) {
   externalLink.textContent = "🌍 Зовні";
 
   links.append(homeLink, externalLink);
-  card.append(title, links);
+  card.append(title, host, links);
 
   return card;
 }

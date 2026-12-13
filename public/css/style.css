@@ -67,6 +67,15 @@ body {
   word-break: break-word;
 }
 
+.card-host {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-host-remote {
+  color: #f59e0b;
+}
+
 .card-links {
   display: flex;
   flex-direction: column;

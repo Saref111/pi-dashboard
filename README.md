@@ -29,7 +29,19 @@ EXTERNAL_IP=<your.external.ip>
 PORT=4000
 NGINX_SITES_DIR=/etc/nginx/sites-enabled
 DASHBOARD_SERVER_NAME=home.pi
+HOST_NAME=raspberrypi
+REMOTE_EXTERNAL_IPS=192.168.1.50=100.64.0.2
+REMOTE_HOST_NAMES=192.168.1.50=desktop
 ```
+
+### Сервіси на інших машинах
+
+Якщо nginx на Pi проксує сервіс на іншу машину (`proxy_pass http://192.168.1.50:8001`),
+він теж з'являється на дашборді з міткою машини (`REMOTE_HOST_NAMES`).
+Кнопка «Зовні» веде:
+
+- на `EXTERNAL_IP:порт`, якщо nginx на Pi сам слухає цей порт і проксує його туди ж;
+- інакше — напряму на машину: `REMOTE_EXTERNAL_IPS` (наприклад, її Tailscale IP), або на LAN IP, якщо мапи немає.
 
 ## Локальний запуск
 
